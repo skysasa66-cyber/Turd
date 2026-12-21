@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100811">
+<title>صاصا ❤️ شمس | عالمنا الخاص</title>
+
+<style>
+:root{
+--bg:#100811;
+--panel:#1d1220;
+--pink:#ff5c9a;
+--pink2:#ff9abd;
+--text:#fff4f8;
+--muted:#d8b9c8;
+--line:#ff78aa55;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0;
+background:radial-gradient(ellipse at top,#35152d,#100811 48%,#09060b);
+color:var(--text);
+font-family:Tahoma,Arial,sans-serif;
+line-height:1.8;
+overflow-x:hidden;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.glow{text-shadow:0 0 18px #ff5c9a88}
+.login-screen{
+min-height:100svh;
+display:grid;
+place-items:center;
+padding:22px;
+background:radial-gradient(circle at 50% 35%,#57213e,#1b1020 42%,#0b080e);
+}
+.login-card{
+width:min(100%,430px);
+text-align:center;
+padding:34px 24px;
+border:1px solid var(--line);
+border-radius:28px;
+background:#160e1bef;
+box-shadow:0 20px 70px #0009,0 0 38px #ff5c9a20;
+}
+.logo-heart{font-size:66px;animation:pulse 1.5s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.12);filter:drop-shadow(0 0 18px #ff5c9a)}}
+.login-card h1{color:var(--pink2);font-size:clamp(27px,7vw,38px);margin:8px 0}
+.sub{color:var(--muted)}
+.field{
+width:100%;padding:14px 16px;border:1px solid #ff78aa88;border-radius:14px;
+background:#0d0911;color:white;text-align:center;outline:none;
+}
+.field:focus{border-color:var(--pink)}
+.btn{
+border:0;border-radius:999px;padding:12px 23px;
+background:linear-gradient(110deg,#d92c75,#ff75a8);color:white;font-weight:bold;
+box-shadow:0 8px 25px #ed438544;transition:.2s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn.secondary{background:#332035;border:1px solid var(--line);box-shadow:none}
+.error{color:#ff9eae;min-height:25px}
+.site{display:none}
+.topbar{
+position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;
+align-items:center;gap:12px;padding:10px max(16px,calc((100% - 1050px)/2));
+background:#100811df;backdrop-filter:blur(14px);border-bottom:1px solid #ff78aa22;
+}
+.brand{font-weight:bold;color:var(--pink2);white-space:nowrap}
+.nav{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none}
+.nav a{color:#f9dce8;text-decoration:none;font-size:13px;padding:7px 10px;border-radius:20px;white-space:nowrap}
+.nav a:hover{background:#ff5c9a22}
+.hero{
+min-height:510px;display:grid;place-items:center;text-align:center;padding:70px 20px 55px;
+background:radial-gradient(ellipse at center,#54203c88,transparent 65%);
+}
+.hero-inner{max-width:760px}
+.eyebrow{color:var(--pink2);letter-spacing:2px;font-size:13px}
+.hero h1{font-size:clamp(38px,9vw,76px);margin:8px 0;color:#fff0f6;text-shadow:0 0 28px #ff5c9a66}
+.hero h1 span{color:var(--pink2)}
+.hero p{max-width:570px;margin:12px auto 24px;color:#e9cbd8;font-size:17px}
+.heart-line{font-size:24px;color:var(--pink);letter-spacing:10px;margin:18px 0}
+.wrap{width:min(100% - 30px,980px);margin:auto}
+section{padding:58px 0;scroll-margin-top:70px}
+.section-head{text-align:center;margin-bottom:25px}
+.section-head .mini{color:var(--pink);font-size:13px}
+.section-head h2{font-size:clamp(25px,5vw,35px);margin:4px 0;color:var(--pink2)}
+.section-head p{color:var(--muted);margin:0}
+.card{
+background:linear-gradient(145deg,#29172a,#17101c);border:1px solid var(--line);
+border-radius:23px;padding:24px;box-shadow:0 15px 45px #0003;
+}
+.letter{max-width:760px;margin:auto;text-align:center}
+.letter p{color:#f5dce7;font-size:17px;line-height:2.2;margin:8px 0}
+.signature{font-size:23px;color:var(--pink2);margin-top:20px}
+.counter-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:720px;margin:22px auto 0}
+.time-box{padding:18px 8px;border-radius:18px;background:#120d17;border:1px solid #ff78aa55}
+.time-box strong{display:block;font-size:clamp(25px,6vw,38px);color:var(--pink2)}
+.time-box span{font-size:13px;color:var(--muted)}
+.note{text-align:center;color:var(--muted);font-size:13px;margin-top:13px}
+.timeline{max-width:720px;margin:auto;display:grid;gap:13px}
+.timeline-item{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+.timeline-icon{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#48203a;border:1px solid var(--line)}
+.timeline-content{padding:14px 17px;border-radius:16px;background:#1d1320;border:1px solid #ff78aa33}
+.timeline-content strong{color:var(--pink2)}
+.timeline-content p{margin:4px 0;color:#e7cbd7}
+.surprise{text-align:center;max-width:720px;margin:auto}
+.surprise-box{padding:35px 22px;background:radial-gradient(circle,#54213d,#1b1120 72%);border:1px solid var(--line);border-radius:24px;box-shadow:0 0 35px #ff5c9a22}
+.gift-icon{font-size:85px;margin-bottom:15px;display:inline-block;animation:giftMove 2s infinite ease-in-out;filter:drop-shadow(0 0 18px #ff5c9a)}
+@keyframes giftMove{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(5deg)}}
+.surprise-text{display:none;color:#ffe3ee;font-size:19px;line-height:2;margin-top:20px;white-space:pre-line}
+.surprise-text.open{display:block;animation:giftOpen 1.2s ease}
+@keyframes giftOpen{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+footer{text-align:center;padding:35px 15px 45px;border-top:1px solid #ff78aa22;color:var(--muted)}
+footer strong{display:block;color:var(--pink2);font-size:22px}
+.float-heart{position:fixed;bottom:-35px;z-index:30;pointer-events:none;animation:rise 6s linear forwards}
+@keyframes rise{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+@media(max-width:650px){
+.topbar{align-items:flex-start;flex-direction:column;gap:5px}
+.nav{width:100%}
+.counter-grid{gap:7px}
+.time-box{padding:13px 4px}
+.card{padding:19px}
+.hero{min-height:460px}
+}
+@media(max-width:370px){.counter-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="login-screen" id="loginScreen">
+<div class="login-card">
+<div class="logo-heart">💗</div>
+<div class="eyebrow">A LITTLE WORLD FOR TWO</div>
+<h1 class="glow">صاصا ❤️ شمس</h1>
+<p class="sub">في حكايات بتبدأ بكلمة… وحكايتنا ليها مكان هنا.</p>
+<input class="field" id="passwordInput" type="password" placeholder="اكتبي كلمة السر" autocomplete="off">
+<br><br>
+<button class="btn" id="enterBtn">افتحي عالمنا ❤️</button>
+<p class="error" id="loginError"></p>
+<small style="color:#a98b9a">مساحة صغيرة مليانة كلام حلو</small>
+</div>
+</div>
+
+<div class="site" id="site">
+<div class="topbar">
+<div class="brand">صاصا ❤️ شمس</div>
+<nav class="nav">
+<a href="#home">الرئيسية</a><a href="#letter">رسالة</a><a href="#counter">عدادنا</a><a href="#story">حكايتنا</a><a href="#surprise">مفاجأة</a>
+</nav>
+</div>
+<header class="hero" id="home">
+<div class="hero-inner">
+<div class="eyebrow">WELCOME TO OUR LITTLE WORLD</div>
+<h1>صاصا <span>❤️</span> شمس</h1>
+<p>مش مجرد صفحة على الإنترنت… دي مساحة صغيرة فيها كلام من القلب، وذكريات تستاهل تفضل موجودة.</p>
+<div class="heart-line">♡ ♥ ♡</div>
+<div class="hero-actions"><a class="btn" href="#letter" style="text-decoration:none">اقرئي رسالتي 💌</a></div>
+</div>
+</header>
+<main>
+<section id="letter">
+<div class="wrap">
+<div class="section-head"><div class="mini">A LETTER FROM THE HEART</div><h2>رسالة مخصوص ليكي 💌</h2><p>كلام بسيط، لكنه من القلب</p></div>
+<div class="card letter">
+<p>إلى شمس قلبي ❤️</p>
+<p>مش عارف أبدأ كلامي منين، بس كل اللي عايز أقوله إنك بقيتي شخص مميز جداً في حياتي. وجودك بيفرق معايا، وكلامك بيخلّي يومي أحلى، وضحكتك من الحاجات اللي بتفرّح قلبي.</p>
+<p>يا شمس، أنا مش عايز منك غير إننا نفضل دايماً صريحين مع بعض، نفهم بعض، ونكون سند لبعض في الحلو والصعب.</p>
+<p>يمكن مش بعرف أوصفلك كل اللي جوايا بالكلام، بس صدقيني كل حرف هنا معمول علشانك، وكل تفصيلة في الموقع ده بتفكرني بيكي.</p>
+<p>ولو سألوني عن أجمل صدفة في حياتي، هقولهم إنها كانت إني عرفتك يا شمس.</p>
+<p>بحبك يا شمس، ويا رب تفضلي دايماً مبسوطة، وضحكتك منورة حياتك.</p>
+<div class="signature">من صاصا اللي اختار يكتبلك حكاية مخصوص ❤️</div>
+</div>
+</div>
+</section>
+<section id="counter">
+<div class="wrap">
+<div class="section-head"><div class="mini">EVERY DAY IS A MEMORY</div><h2>عداد حكايتنا ⏳</h2><p>من يوم 3 ديسمبر 2026</p></div>
+<div class="card" style="text-align:center">
+<div style="font-size:35px">💞</div>
+<div class="counter-grid">
+<div class="time-box"><strong id="days">0</strong><span>يوم</span></div>
+<div class="time-box"><strong id="hours">00</strong><span>ساعة</span></div>
+<div class="time-box"><strong id="minutes">00</strong><span>دقيقة</span></div>
+<div class="time-box"><strong id="seconds">00</strong><span>ثانية</span></div>
+</div>
+<p class="note" id="counterNote">كل يوم جديد فرصة لذكرى حلوة ❤️</p>
+</div>
+</div>
+</section>
+<section id="story">
+<div class="wrap">
+<div class="section-head"><div class="mini">CHAPTERS OF US</div><h2>فصول حكايتنا 🌙</h2><p>كل حكاية كبيرة بتتكوّن من لحظات صغيرة</p></div>
+<div class="timeline">
+<div class="timeline-item"><div class="timeline-icon">💬</div><div class="timeline-content"><strong>بداية الكلام</strong><p>أول مرة اتكلمنا، وبداية تعارف جميل.</p></div></div>
+<div class="timeline-item"><div class="timeline-icon">😊</div><div class="timeline-content"><strong>أول ضحكة</strong><p>لحظة بسيطة خلت اليوم أحلى.</p></div></div>
+<div class="timeline-item"><div class="timeline-icon">💗</div><div class="timeline-content"><strong>لحظاتنا المميزة</strong><p>تفاصيل صغيرة ليها قيمة كبيرة عندنا.</p></div></div>
+<div class="timeline-item"><div class="timeline-icon">⭐</div><div class="timeline-content"><strong>والحكاية مستمرة</strong><p>لسه في ذكريات كتير حلوة مستنيانا.</p></div></div>
+</div>
+</div>
+</section>
+<section id="surprise">
+<div class="wrap">
+<div class="section-head"><div class="mini">A SPECIAL GIFT FOR YOU</div><h2>هدية مخصوص لشمس 🎁</h2><p>في حاجة صغيرة محضراها ليكي من قلبي ❤️</p></div>
+<div class="surprise"><div class="surprise-box">
+<div class="gift-icon" id="giftIcon">🎁</div>
+<h2 style="color:#ff9abd">هدية شمس الخاصة</h2>
+<p style="color:#e9cbd8">اضغطي على الزر علشان تفتحي هديتك</p>
+<button class="btn" id="surpriseBtn">افتحي هديتك يا شمس ❤️</button>
+<div class="surprise-text" id="surpriseText">
+يا شمس ❤️
+
+وجودك في حياتي حاجة جميلة،
+وكل يوم بتعدي فيه بتمنى أشوفك مبسوطة.
+
+عايزك تعرفي إنك مش مجرد شخص عادي،
+إنتي ليكي مكانة مميزة عندي.
+
+ولو كان بإيدي أهديكي حاجة كل يوم،
+كنت ههديكي سبب جديد يخليكي تبتسمي.
+
+بحبك يا شمس ❤️
+
+من صاصا ليكي بكل الحب 💗
+</div>
+</div></div>
+</div>
+</section>
+</main>
+<footer><strong>صاصا ❤️ شمس</strong>اتعملت بحب… وتفضل ذكرى حلوة ✨</footer>
+</div>
+
+<script>
+const SITE_PASSWORD = "love";
+const START_DATE = new Date(2026,11,3,0,0,0);
+const $ = id => document.getElementById(id);
+
+function enterSite(){
+if($("passwordInput").value === SITE_PASSWORD){
+$("loginScreen").classList.add("hidden");
+$("site").style.display="block";
+updateCounter();
+setInterval(updateCounter,1000);
+setInterval(createHeart,1100);
+window.scrollTo(0,0);
+}else{
+$("loginError").textContent="كلمة السر مش صحيحة، جربي تاني ❤️";
+$("passwordInput").select();
+}
+}
+$("enterBtn").addEventListener("click",enterSite);
+$("passwordInput").addEventListener("keydown",e=>{if(e.key==="Enter")enterSite();});
+
+function updateCounter(){
+const start=START_DATE.getTime();
+const now=Date.now();
+const diff=now-start;
+if(diff<0){
+$("days").textContent="0";
+$("hours").textContent="00";
+$("minutes").textContent="00";
+$("seconds").textContent="00";
+$("counterNote").textContent="بداية حكايتنا يوم 3 ديسمبر 2026 ❤️";
+return;
+}
+const totalSeconds=Math.floor(diff/1000);
+$("days").textContent=Math.floor(totalSeconds/86400);
+$("hours").textContent=String(Math.floor(totalSeconds%86400/3600)).padStart(2,"0");
+$("minutes").textContent=String(Math.floor(totalSeconds%3600/60)).padStart(2,"0");
+$("seconds").textContent=String(totalSeconds%60).padStart(2,"0");
+}
+function createHeart(){
+if($("site").style.display!=="block")return;
+const h=document.createElement("span");
+h.className="float-heart";
+h.textContent=["💗","💕","♡","❤️","✨"][Math.floor(Math.random()*5)];
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(16+Math.random()*18)+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6100);
+}
+$("surpriseBtn").addEventListener("click",()=>{
+const message=$("surpriseText");
+const icon=$("giftIcon");
+if(message.classList.contains("open"))return;
+message.classList.add("open");
+icon.textContent="💝";
+$("surpriseBtn").textContent="دي هديتك يا شمس ❤️";
+for(let i=0;i<15;i++)createHeart();
+});
+</script>
+</body>
+</html>
